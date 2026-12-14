@@ -11,7 +11,7 @@ import {
   Send,
 } from "lucide-react";
 
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Replace with your WhatsApp Business number
+const WHATSAPP_NUMBER = "918820198539"; 
 
 export default function ContactSection() {
   const [form, setForm] = useState({
@@ -110,7 +110,7 @@ Please contact me regarding available loan options.
                   <div>
                     <p className="text-sm font-semibold">Call Us</p>
                     <p className="mt-1 text-sm text-white/70">
-                      Add your business mobile number
+                      8820198539
                     </p>
                   </div>
                 </div>

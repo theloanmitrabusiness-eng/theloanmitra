@@ -3,6 +3,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 
+import {
+    FaFacebookF,
+    FaInstagram,
+    FaLinkedinIn,
+} from "react-icons/fa";
+
 const quickLinks = [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
@@ -70,34 +76,42 @@ export default function Footer() {
 
                             <div className="flex items-center gap-3 text-sm text-white/70">
                                 <Phone size={17} className="shrink-0 text-brand-orange" />
-                                Add your business contact number
+                                8820198539
                             </div>
                         </div>
 
                         {/* Social Links - Replace # with your actual profile URLs */}
+                        {/* Social Media Icons */}
                         <div className="mt-8 flex items-center gap-3">
+                            {/* Facebook */}
                             <a
-                                href="#"
+                                href="https://www.facebook.com/profile.php?id=61597538671688"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 aria-label="Facebook"
-                                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-sm font-bold text-white/70 transition hover:border-brand-orange hover:bg-brand-orange hover:text-white"
+                                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-white"
                             >
-                                f
+                                <FaFacebookF size={18} />
                             </a>
 
+                            {/* Instagram */}
                             <a
-                                href="#"
+                                href="https://www.instagram.com/theloanmitra/"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 aria-label="Instagram"
-                                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-sm font-bold text-white/70 transition hover:border-brand-orange hover:bg-brand-orange hover:text-white"
+                                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-white"
                             >
-                                ig
+                                <FaInstagram size={19} />
                             </a>
 
+                            {/* LinkedIn */}
                             <a
                                 href="#"
                                 aria-label="LinkedIn"
-                                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-sm font-bold text-white/70 transition hover:border-brand-orange hover:bg-brand-orange hover:text-white"
+                                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-white"
                             >
-                                in
+                                <FaLinkedinIn size={18} />
                             </a>
                         </div>
                     </div>

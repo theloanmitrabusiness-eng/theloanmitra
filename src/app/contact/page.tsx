@@ -21,7 +21,7 @@ import {
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Replace with your WhatsApp number
+const WHATSAPP_NUMBER = "918820198539"; 
 
 const loanOptions = [
   "Personal Loan",
@@ -107,33 +107,27 @@ export default function ContactPage() {
 
   const [error, setError] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError("");
+ 
+function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  setError("");
 
-    if (!formData.consent) {
-      setError("Please agree to the consent statement before submitting.");
-      return;
-    }
+  if (!formData.consent) {
+    setError("Please agree to the consent statement before submitting.");
+    return;
+  }
 
-    if (!/^[6-9]\d{9}$/.test(formData.mobile)) {
-      setError("Please enter a valid 10-digit Indian mobile number.");
-      return;
-    }
+  if (!/^[6-9]\d{9}$/.test(formData.mobile)) {
+    setError("Please enter a valid 10-digit Indian mobile number.");
+    return;
+  }
 
-    if (!formData.loanType || !formData.amount) {
-      setError("Please select your loan type and expected loan amount.");
-      return;
-    }
+  if (!formData.loanType || !formData.amount) {
+    setError("Please select your loan type and expected loan amount.");
+    return;
+  }
 
-    if (WHATSAPP_NUMBER === "91XXXXXXXXXX") {
-      setError(
-        "The WhatsApp number has not been configured yet. Please update WHATSAPP_NUMBER in this file."
-      );
-      return;
-    }
-
-    const message = `
+  const message = `
 Hello The Loan Mitra,
 
 I would like to make a loan enquiry.
@@ -147,12 +141,13 @@ City: ${formData.city}
 Message: ${formData.message || "Not provided"}
 
 I agree to be contacted regarding this enquiry.
-    `.trim();
+  `.trim();
 
-    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
-  }
+  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+}
+
 
   return (
     <>
@@ -204,7 +199,22 @@ I agree to be contacted regarding this enquiry.
 
         {/* Contact information */}
         <section className="bg-white py-16">
-          <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 md:grid-cols-3">
+          <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
+            <a
+              href="tel:+918820198539"
+              className="flex items-start gap-4 rounded-2xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+                <Phone className="h-6 w-6" />
+              </div>
+              <div>
+                <h2 className="font-bold text-brand-primary">Call Us</h2>
+                <p className="mt-2 text-sm text-slate-600">8820198539</p>
+                <p className="mt-2 text-xs font-semibold text-brand-orange">
+                  Call our team
+                </p>
+              </div>
+            </a>
             <a
               href="mailto:theloanmitra.business@gmail.com"
               className="flex items-start gap-4 rounded-2xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:shadow-lg"
@@ -233,7 +243,7 @@ I agree to be contacted regarding this enquiry.
                   Contact our team through WhatsApp for loan enquiries.
                 </p>
                 <p className="mt-2 text-xs font-semibold text-brand-orange">
-                  WhatsApp number to be configured
+                  8820198539 · Chat on WhatsApp
                 </p>
               </div>
             </div>
@@ -688,7 +698,7 @@ I agree to be contacted regarding this enquiry.
           </div>
         </section>
       </main>
-         <Footer />
+      <Footer />
     </>
   );
 }
