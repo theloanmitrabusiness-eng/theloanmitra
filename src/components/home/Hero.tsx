@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  CheckCircle2,
   Headset,
   Handshake,
   ShieldCheck,
@@ -11,7 +10,7 @@ import {
 
 const trustPoints = [
   {
-    text: "Personalised guidance",
+    text: "Personalised loan guidance",
     icon: ShieldCheck,
   },
   {
@@ -19,7 +18,7 @@ const trustPoints = [
     icon: Headset,
   },
   {
-    text: "Multiple loan options",
+    text: "Multiple lender options",
     icon: Handshake,
   },
 ];
@@ -41,20 +40,21 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Main Heading */}
+          {/* Main SEO Heading */}
           <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.15] tracking-tight text-brand-primary sm:text-5xl lg:text-[56px]">
-            Find the Right Loan for Your{" "}
+            Explore Loan Options for Your{" "}
             <span className="text-brand-orange">
               Next Big Step.
             </span>
           </h1>
 
-          {/* Description */}
+          {/* SEO Description */}
           <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-            Whether you are planning your dream home, growing your
-            business or managing personal expenses, The Loan Mitra
-            helps you explore suitable loan options with guidance
-            throughout the application process.
+            Looking for personal, business, home, car or education
+            loan options? The Loan Mitra helps individuals and
+            businesses across India explore suitable loan options
+            and receive guidance with eligibility, documentation
+            and the application process through our lender network.
           </p>
 
           {/* Action Buttons */}
@@ -110,8 +110,8 @@ export default function Hero() {
           {/* Disclaimer */}
           <p className="mt-5 max-w-xl text-xs leading-5 text-slate-500">
             Loan options are subject to lender availability,
-            eligibility and approval. Final loan decisions are
-            made by the respective lenders.
+            eligibility and approval. The respective lenders
+            make all final loan decisions.
           </p>
 
         </div>
@@ -129,7 +129,7 @@ export default function Hero() {
 
             <Image
               src="/images/hero-family.png"
-              alt="Indian family celebrating their dream home"
+              alt="Indian family celebrating their new home, representing home loan aspirations"
               width={1200}
               height={900}
               priority

@@ -10,6 +10,13 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+const MIN_LOAN_AMOUNT = 10000;
+const MAX_LOAN_AMOUNT = 100000000;
+const MIN_INTEREST_RATE = 0;
+const MAX_INTEREST_RATE = 30;
+const MIN_TENURE = 1;
+const MAX_TENURE = 30;
+
 export default function EMICalculator() {
   const [loanAmount, setLoanAmount] = useState(1000000);
   const [interestRate, setInterestRate] = useState(10);
@@ -22,12 +29,15 @@ export default function EMICalculator() {
     monthlyRate === 0
       ? loanAmount / totalMonths
       : (loanAmount *
-          monthlyRate *
-          Math.pow(1 + monthlyRate, totalMonths)) /
-        (Math.pow(1 + monthlyRate, totalMonths) - 1);
+        monthlyRate *
+        Math.pow(1 + monthlyRate, totalMonths)) /
+      (Math.pow(1 + monthlyRate, totalMonths) - 1);
 
   const totalPayment = emi * totalMonths;
   const totalInterest = totalPayment - loanAmount;
+
+  const principalPercentage =
+    totalPayment > 0 ? (loanAmount / totalPayment) * 100 : 0;
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-IN", {
@@ -44,7 +54,11 @@ export default function EMICalculator() {
   };
 
   return (
-    <section className="bg-white py-16 sm:py-20 lg:py-24">
+    <section
+      id="emi-calculator"
+      aria-labelledby="emi-calculator-heading"
+      className="bg-white py-16 sm:py-20 lg:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Section Heading */}
@@ -54,15 +68,19 @@ export default function EMICalculator() {
             Smart Financial Planning
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-brand-primary sm:text-4xl lg:text-5xl">
+          <h2
+            id="emi-calculator-heading"
+            className="mt-5 text-3xl font-bold tracking-tight text-brand-primary sm:text-4xl lg:text-5xl"
+          >
             Calculate Your
             <span className="text-brand-orange"> Loan EMI</span>
           </h2>
 
           <p className="mt-5 text-base leading-7 text-brand-muted sm:text-lg">
-            Plan your monthly repayments before applying for a loan.
-            Adjust the loan amount, interest rate and tenure to estimate
-            your monthly EMI.
+            Use our free EMI calculator to estimate your monthly loan
+            instalments in India. Adjust the loan amount, annual
+            interest rate and repayment tenure to calculate your
+            estimated EMI, total interest and total repayment amount.
           </p>
         </div>
 
@@ -85,6 +103,7 @@ export default function EMICalculator() {
               <button
                 type="button"
                 onClick={resetCalculator}
+                aria-label="Reset EMI calculator"
                 className="inline-flex items-center gap-2 rounded-lg border border-brand-border px-3 py-2 text-sm font-semibold text-brand-primary transition hover:border-brand-orange hover:text-brand-orange"
               >
                 <RotateCcw size={15} />
@@ -107,18 +126,22 @@ export default function EMICalculator() {
                   <input
                     id="loanAmount"
                     type="number"
-                    min="10000"
-                    max="100000000"
+                    min={MIN_LOAN_AMOUNT}
+                    max={MAX_LOAN_AMOUNT}
                     step="10000"
                     value={loanAmount}
-                    onChange={(e) =>
-                      setLoanAmount(
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setLoanAmount(value === "" ? ("" as unknown as number) : Number(value));
+                    }}
+                    onBlur={() => {
+                      setLoanAmount((current) =>
                         Math.min(
-                          100000000,
-                          Math.max(10000, Number(e.target.value) || 10000)
+                          MAX_LOAN_AMOUNT,
+                          Math.max(MIN_LOAN_AMOUNT, Number(current) || MIN_LOAN_AMOUNT)
                         )
-                      )
-                    }
+                      );
+                    }}
                     className="w-32 bg-transparent py-2 text-right text-sm font-bold text-brand-primary outline-none"
                   />
                 </div>
@@ -126,17 +149,18 @@ export default function EMICalculator() {
 
               <input
                 type="range"
-                min="10000"
-                max="10000000"
+                aria-label="Adjust loan amount"
+                min={MIN_LOAN_AMOUNT}
+                max={MAX_LOAN_AMOUNT}
                 step="10000"
-                value={Math.min(10000000, loanAmount)}
+                value={loanAmount}
                 onChange={(e) => setLoanAmount(Number(e.target.value))}
                 className="h-2 w-full cursor-pointer accent-[#F58220]"
               />
 
               <div className="mt-2 flex justify-between text-xs text-brand-muted">
                 <span>₹10,000</span>
-                <span>₹1 Crore</span>
+                <span>₹10 Crore</span>
               </div>
             </div>
 
@@ -154,15 +178,19 @@ export default function EMICalculator() {
                   <input
                     id="interestRate"
                     type="number"
-                    min="0"
-                    max="30"
+                    min={MIN_INTEREST_RATE}
+                    max={MAX_INTEREST_RATE}
                     step="0.1"
                     value={interestRate}
-                    onChange={(e) =>
-                      setInterestRate(
-                        Math.min(30, Math.max(0, Number(e.target.value) || 0))
-                      )
-                    }
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setInterestRate(value === "" ? ("" as unknown as number) : Number(value));
+                    }}
+                    onBlur={() => {
+                      setInterestRate((current) =>
+                        Math.min(MAX_INTEREST_RATE, Math.max(MIN_INTEREST_RATE, Number(current) || 0))
+                      );
+                    }}
                     className="w-16 bg-transparent py-2 text-right text-sm font-bold text-brand-primary outline-none"
                   />
                   <Percent size={15} className="ml-1 text-brand-muted" />
@@ -171,8 +199,9 @@ export default function EMICalculator() {
 
               <input
                 type="range"
-                min="0"
-                max="30"
+                aria-label="Adjust annual interest rate"
+                min={MIN_INTEREST_RATE}
+                max={MAX_INTEREST_RATE}
                 step="0.1"
                 value={interestRate}
                 onChange={(e) => setInterestRate(Number(e.target.value))}
@@ -199,24 +228,31 @@ export default function EMICalculator() {
                   <input
                     id="tenure"
                     type="number"
-                    min="1"
-                    max="30"
+                    min={MIN_TENURE}
+                    max={MAX_TENURE}
                     value={tenure}
-                    onChange={(e) =>
-                      setTenure(
-                        Math.min(30, Math.max(1, Number(e.target.value) || 1))
-                      )
-                    }
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setTenure(value === "" ? ("" as unknown as number) : Number(value));
+                    }}
+                    onBlur={() => {
+                      setTenure((current) =>
+                        Math.min(MAX_TENURE, Math.max(MIN_TENURE, Number(current) || MIN_TENURE))
+                      );
+                    }}
                     className="w-14 bg-transparent py-2 text-right text-sm font-bold text-brand-primary outline-none"
                   />
-                  <span className="ml-2 text-sm text-brand-muted">Years</span>
+                  <span className="ml-2 text-sm text-brand-muted">
+                    Years
+                  </span>
                 </div>
               </div>
 
               <input
                 type="range"
-                min="1"
-                max="30"
+                aria-label="Adjust loan repayment tenure"
+                min={MIN_TENURE}
+                max={MAX_TENURE}
                 step="1"
                 value={tenure}
                 onChange={(e) => setTenure(Number(e.target.value))}
@@ -242,7 +278,10 @@ export default function EMICalculator() {
                 Your Estimated Monthly EMI
               </p>
 
-              <h3 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+              <h3
+                aria-live="polite"
+                className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl"
+              >
                 {formatCurrency(emi)}
               </h3>
 
@@ -288,17 +327,22 @@ export default function EMICalculator() {
                 <span>Interest</span>
               </div>
 
-              <div className="flex h-3 overflow-hidden rounded-full bg-white/20">
+              <div
+                className="flex h-3 overflow-hidden rounded-full bg-white/20"
+                role="img"
+                aria-label={`Payment breakdown: ${principalPercentage.toFixed(1)}% principal and ${(100 - principalPercentage).toFixed(1)}% interest`}
+              >
                 <div
                   className="bg-brand-orange transition-all duration-300"
                   style={{
-                    width: `${(loanAmount / totalPayment) * 100}%`,
+                    width: `${principalPercentage}%`,
                   }}
                 />
                 <div className="flex-1 bg-white/70" />
               </div>
             </div>
 
+            {/* Calculation Disclaimer */}
             <div className="mt-8 rounded-xl border border-white/15 bg-white/5 p-4">
               <div className="flex items-start gap-3">
                 <CalendarDays
@@ -306,10 +350,10 @@ export default function EMICalculator() {
                   className="mt-0.5 shrink-0 text-brand-orange"
                 />
                 <p className="text-xs leading-6 text-white/70">
-                  This is an indicative EMI estimate based on the
-                  information entered. Actual EMI may vary depending on
-                  lender terms, fees, repayment structure and applicable
-                  interest rate.
+                  This calculator provides an indicative EMI estimate
+                  using the details entered. Actual EMI may vary based
+                  on lender interest rates, fees, repayment structure
+                  and other applicable charges.
                 </p>
               </div>
             </div>

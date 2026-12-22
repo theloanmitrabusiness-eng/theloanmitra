@@ -14,42 +14,42 @@ const loanServices = [
   {
     title: "Personal Loan",
     description:
-      "Explore financing options for personal expenses, emergencies and important life goals.",
+      "Explore personal loan options for medical expenses, emergencies, travel, weddings and other planned financial needs.",
     icon: Wallet,
     href: "/personal-loan",
   },
   {
     title: "Business Loan",
     description:
-      "Explore funding options for business expansion, working capital and growth.",
+      "Explore business loan options for working capital, business expansion, equipment purchases and operational needs.",
     icon: BriefcaseBusiness,
     href: "/business-loan",
   },
   {
     title: "Home Loan",
     description:
-      "Get assistance exploring loan options for purchasing or constructing your dream home.",
+      "Explore home loan options for purchasing, constructing or renovating a residential property.",
     icon: House,
     href: "/home-loan",
   },
   {
     title: "Loan Against Property",
     description:
-      "Explore financing options against eligible residential or commercial property.",
+      "Explore loan options against eligible residential or commercial property for personal or business requirements.",
     icon: Building2,
     href: "/loan-against-property",
   },
   {
     title: "Car Loan",
     description:
-      "Explore financing options for purchasing your new or pre-owned vehicle.",
+      "Explore new and used car loan options to help finance your next vehicle purchase.",
     icon: CarFront,
     href: "/car-loan",
   },
   {
     title: "Education Loan",
     description:
-      "Explore financial assistance options for higher education and academic goals.",
+      "Explore education loan options for higher studies, tuition fees and eligible education-related expenses.",
     icon: GraduationCap,
     href: "/education-loan",
   },
@@ -59,6 +59,7 @@ export default function LoanCategories() {
   return (
     <section
       id="loan-services"
+      aria-labelledby="loan-services-heading"
       className="bg-brand-surface py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
@@ -71,7 +72,10 @@ export default function LoanCategories() {
             Our Loan Services
           </span>
 
-          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl lg:text-5xl">
+          <h2
+            id="loan-services-heading"
+            className="mt-5 text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl lg:text-5xl"
+          >
             Explore Our{" "}
             <span className="text-brand-orange">
               Loan Options
@@ -79,9 +83,11 @@ export default function LoanCategories() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-            Find loan options that match your personal needs,
-            business goals and financial plans. Our team helps
-            you navigate the application process.
+            Looking for loan assistance in India? Explore personal,
+            business, home, car, education and property-backed loan
+            options. The Loan Mitra helps you understand available
+            options and navigate lender eligibility, documentation
+            and application requirements.
           </p>
 
         </div>
@@ -116,6 +122,7 @@ export default function LoanCategories() {
                 {/* Learn More */}
                 <Link
                   href={service.href}
+                  aria-label={`Explore ${service.title} options`}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-orange"
                 >
                   Learn More
@@ -145,8 +152,9 @@ export default function LoanCategories() {
         {/* Disclaimer */}
         <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-6 text-slate-500">
           Loan products and options are subject to availability
-          through authorised lending partners, lender eligibility
-          criteria and final approval.
+          through lending partners, lender eligibility criteria
+          and final approval. Loan decisions are made by the
+          respective lenders.
         </p>
 
       </div>

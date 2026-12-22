@@ -12,37 +12,40 @@ import Link from "next/link";
 const benefits = [
   {
     number: "01",
-    title: "Personalised Guidance",
+    title: "Personalised Loan Guidance",
     description:
-      "Get guidance based on your financial needs, goals and profile to help explore suitable loan options.",
+      "Explore loan options based on your financial requirements, profile and goals with assistance from our team.",
     icon: UserRoundCheck,
   },
   {
     number: "02",
-    title: "Multiple Loan Options",
+    title: "Multiple Lending Options",
     description:
-      "Explore different loan options through our available lending partners, subject to eligibility and availability.",
+      "Explore available loan products through our lending partner network, subject to lender availability and eligibility.",
     icon: Layers3,
   },
   {
     number: "03",
-    title: "Application Assistance",
+    title: "Loan Application Assistance",
     description:
-      "Receive support in understanding application requirements and navigating the loan application process.",
+      "Understand the documentation, eligibility requirements and application steps involved in exploring a loan.",
     icon: ClipboardCheck,
   },
   {
     number: "04",
     title: "Customer-Focused Support",
     description:
-      "Get helpful communication and assistance throughout your loan application journey.",
+      "Receive clear communication and assistance with your loan enquiry throughout the application journey.",
     icon: Headset,
   },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+    <section
+      aria-labelledby="why-choose-us-heading"
+      className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+    >
 
       {/* Background Decoration */}
       <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-blue-50 blur-3xl" />
@@ -58,7 +61,10 @@ export default function WhyChooseUs() {
             Why Choose Us
           </span>
 
-          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl lg:text-5xl">
+          <h2
+            id="why-choose-us-heading"
+            className="mt-5 text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl lg:text-5xl"
+          >
             Why Choose{" "}
             <span className="text-brand-orange">
               The Loan Mitra?
@@ -66,9 +72,10 @@ export default function WhyChooseUs() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-            Your financial goals deserve the right guidance.
-            We are here to help make your loan application
-            journey simpler and more convenient.
+            Finding suitable loan options can involve several
+            steps. The Loan Mitra helps individuals and businesses
+            explore available financing options, understand lender
+            requirements and navigate the loan enquiry process.
           </p>
 
         </div>
@@ -119,12 +126,12 @@ export default function WhyChooseUs() {
 
           <div>
             <h3 className="text-2xl font-bold text-white sm:text-3xl">
-              Let's Find the Right Loan for You
+              Let's Find Suitable Loan Options for You
             </h3>
 
             <p className="mt-3 max-w-xl text-sm leading-7 text-blue-100">
-              Connect with our team for guidance on available
-              loan options and the application process.
+              Connect with our team to discuss your financial
+              requirements and explore available loan options.
             </p>
           </div>
 
@@ -146,9 +153,10 @@ export default function WhyChooseUs() {
           />
 
           <p className="max-w-2xl text-xs leading-6 text-slate-500">
-            The Loan Mitra is a loan assistance facilitator.
-            Loan approval, interest rates and final terms are
-            determined by the respective lending institutions.
+            The Loan Mitra facilitates loan enquiries and
+            application assistance. Loan approval, interest rates,
+            eligibility and final terms are determined by the
+            respective lending institutions.
           </p>
         </div>
 

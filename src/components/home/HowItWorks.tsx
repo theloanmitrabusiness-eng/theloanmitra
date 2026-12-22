@@ -12,54 +12,62 @@ import {
 const steps = [
   {
     number: "01",
-    title: "Submit Your Enquiry",
+    title: "Submit Your Loan Enquiry",
     description:
-      "Tell us about your financial needs by submitting a simple enquiry form. It only takes a few minutes.",
+      "Share your loan requirements through our enquiry form, including the type of loan you are exploring and your basic details.",
     icon: ClipboardList,
   },
   {
     number: "02",
     title: "Discuss Your Requirements",
     description:
-      "Our team connects with you to understand your requirements and basic eligibility profile.",
+      "Our team contacts you to understand your financial needs, basic profile and the type of loan assistance you are looking for.",
     icon: MessageCircle,
   },
   {
     number: "03",
-    title: "Explore Suitable Loan Options",
+    title: "Explore Available Loan Options",
     description:
-      "Explore available loan options through our lending partners, based on your profile and eligibility.",
+      "Explore loan options from our lending partners based on your requirements, lender criteria and preliminary eligibility.",
     icon: SearchCheck,
   },
   {
     number: "04",
-    title: "Complete the Application",
+    title: "Proceed with the Application",
     description:
-      "Get guidance with the application process and required documents. The lender makes the final decision.",
+      "Receive guidance on application requirements and supporting documents. The respective lender evaluates your application and makes the final decision.",
     icon: FileCheck2,
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="bg-brand-surface py-16 sm:py-20 lg:py-24">
+    <section
+      aria-labelledby="how-it-works-heading"
+      className="bg-brand-surface py-16 sm:py-20 lg:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Section Heading */}
         <div className="mx-auto mb-14 max-w-2xl text-center">
           <span className="inline-flex items-center rounded-full border border-brand-orange/20 bg-brand-orange/10 px-4 py-2 text-sm font-semibold text-brand-orange">
-            Simple & Hassle-Free Process
+            Simple Loan Assistance Process
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-brand-primary sm:text-4xl lg:text-5xl">
+          <h2
+            id="how-it-works-heading"
+            className="mt-5 text-3xl font-bold tracking-tight text-brand-primary sm:text-4xl lg:text-5xl"
+          >
             How It Works
-            <span className="text-brand-orange"> – In 4 Simple Steps</span>
+            <span className="text-brand-orange">
+              {" "}– In 4 Simple Steps
+            </span>
           </h2>
 
           <p className="mt-5 text-base leading-7 text-brand-muted sm:text-lg">
-            Getting started with The Loan Mitra is simple. We guide you
-            through the loan application journey, from your first enquiry
-            to the application process.
+            Explore loan options with assistance from The Loan Mitra.
+            From submitting your loan enquiry to understanding lender
+            requirements, we help you navigate the application journey.
           </p>
         </div>
 
@@ -108,28 +116,29 @@ export default function HowItWorks() {
         {/* Bottom CTA */}
         <div className="mt-12 rounded-2xl bg-brand-primary px-6 py-9 text-center sm:px-10">
           <h3 className="text-2xl font-bold text-white sm:text-3xl">
-            Ready to Take Your Next Financial Step?
+            Ready to Explore Your Loan Options?
           </h3>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
-            Share your requirements with us and let our team help you
-            explore available loan options.
+            Share your financial requirements with our team and
+            receive assistance in exploring available loan options.
           </p>
 
           <Link
             href="/contact"
             className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-orange px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-orange-600"
           >
-            Get Started Now
+            Submit Your Enquiry
             <ArrowRight size={18} />
           </Link>
         </div>
 
         {/* Disclaimer */}
         <p className="mt-6 text-center text-xs leading-6 text-brand-muted">
-          The Loan Mitra provides loan assistance and application guidance.
-          Loan availability, eligibility, interest rates, terms and final
-          approval are determined by the respective lending institution.
+          The Loan Mitra provides loan enquiry assistance and
+          application guidance. Loan availability, eligibility,
+          interest rates, terms and final approval are determined
+          by the respective lending institutions.
         </p>
 
       </div>
