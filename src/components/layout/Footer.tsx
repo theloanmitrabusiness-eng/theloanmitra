@@ -69,9 +69,13 @@ export default function Footer() {
                                 theloanmitra.business@gmail.com
                             </a>
 
-                            <div className="flex items-center gap-3 text-sm text-white/70">
-                                <MapPin size={17} className="shrink-0 text-brand-orange" />
-                                Serving customers across India
+                            <div className="flex items-start gap-3 text-sm leading-6 text-white/70">
+                                <MapPin size={17} className="mt-1 shrink-0 text-brand-orange" />
+                                <span>
+                                    Office No. 202, Apollo Avenue,
+                                    Old Palasia, Guitar Square,
+                                    Indore, Madhya Pradesh, India
+                                </span>
                             </div>
 
                             <div className="flex items-center gap-3 text-sm text-white/70">
