@@ -50,7 +50,7 @@ const teamMembers = [
     image: "/images/team/founder.png",
   },
   {
-    name: "Anshul Nandre",
+    name: "Anand Nandre",
     position: "Co-Founder",
     description:
       "Co-leading The Loan Mitra with a focus on business operations, customer support, and helping customers through their loan journey.",
