@@ -44,17 +44,17 @@ const values = [
 const teamMembers = [
   {
     name: "Uday Yadav",
-    position: "Founder",
+    position: "Co-Founder",
     description:
-      "Leading The Loan Mitra with a focus on customer relationships and loan assistance.",
-    image: "/images/team/founder.jpg",
+      "Co-leading The Loan Mitra with a focus on business growth, customer relationships, and helping customers find suitable loan solutions.",
+    image: "/images/team/founder.png",
   },
   {
     name: "Anshul Nandre",
-    position: "Business Partner",
+    position: "Co-Founder",
     description:
-      "Supporting business operations and helping customers through their loan journey.",
-    image: "/images/team/member-2.jpg",
+      "Co-leading The Loan Mitra with a focus on business operations, customer support, and helping customers through their loan journey.",
+    image: "/images/team/co-founder.png",
   },
   // {
   //   name: "Friend's Name",
@@ -289,7 +289,7 @@ export default function AboutPage() {
 
             {/* <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
              */}
-             <div className="mx-auto grid max-w-3xl gap-8 sm:grid-cols-2">
+            <div className="mx-auto grid max-w-3xl gap-8 sm:grid-cols-2">
               {teamMembers.map((member) => (
                 <div
                   key={member.name}
